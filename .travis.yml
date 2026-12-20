@@ -1,13 +1,12 @@
-language: node_js
+setup_node: node_js
 cache: 
   directories: 
     - ~/.npm
-node_js:
-  - '12'
-git:
-  depth: 3
+node-version:
+  - '20'
+fetch-depth: 3
 script: 
-  - yarn build 
+  - 
 deploy:
   provider: pages
   edge: true,

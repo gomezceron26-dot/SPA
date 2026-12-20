@@ -1,0 +1,42 @@
+name: SPA - Build an Deploy
+
+on:
+  push:
+    branches:
+      - main: 
+  
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy: 
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+
+      - name: Setup Node.js
+        uses: actions/checkout@v4
+        with: 
+          node-version: 20
+          cache: yarn
+      
+      - name: Install dependecies
+        run: npm ci
+
+      - name: Build project
+        run: npm run build
+
+      - name: Deploy to Github Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{secrets.github_token}}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: "Deploy realease"
+
